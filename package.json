@@ -1,0 +1,12 @@
+{
+    "name": "All_About_Node_Red",
+    "description": "Project, tipps and tricks about node red ",
+    "version": "0.0.1",
+    "dependencies": {},
+    "node-red": {
+        "settings": {
+            "flowFile": "flows.json",
+            "credentialsFile": "flows_cred.json"
+        }
+    }
+}

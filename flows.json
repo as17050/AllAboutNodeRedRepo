@@ -1,0 +1,231 @@
+[
+    {
+        "id": "4591c29082311edd",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "165266ce400af94d",
+        "type": "read-aas-property",
+        "z": "4591c29082311edd",
+        "name": "SubmodelPropertyRead",
+        "url": "http://localhost:8081",
+        "submodelIdentifier": "aHR0cHM6Ly9zbWFydC5mZXN0by5jb20vc20vMDA2LzQ2NmQ1NzVlLTgxM2MtNGUxMS05ZjQ4LTgyYTJlMzRkNzc3MC8",
+        "idShortPath": "TechnicalProperties.OperatingAndEnvironmentalConditions.MaxAmbientTemperature",
+        "x": 550,
+        "y": 80,
+        "wires": [
+            [
+                "e4a8102e6b371a2a"
+            ]
+        ]
+    },
+    {
+        "id": "f600f9b683801536",
+        "type": "inject",
+        "z": "4591c29082311edd",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 80,
+        "wires": [
+            [
+                "165266ce400af94d"
+            ]
+        ]
+    },
+    {
+        "id": "e4a8102e6b371a2a",
+        "type": "debug",
+        "z": "4591c29082311edd",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "66d423d8b686ad04",
+        "type": "debug",
+        "z": "4591c29082311edd",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "aa07d72a2b911b69",
+        "type": "debug",
+        "z": "4591c29082311edd",
+        "name": "debug 3",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "1470f8939be81e92",
+        "type": "function",
+        "z": "4591c29082311edd",
+        "name": "function 1",
+        "func": "let max=100;\nlet min=1;\nlet value=Math.floor(Math.random()*(max-min))+min;\n\n\nmsg.payload=value;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 180,
+        "wires": [
+            [
+                "aa07d72a2b911b69",
+                "63dae2632222f243"
+            ]
+        ]
+    },
+    {
+        "id": "63dae2632222f243",
+        "type": "write-aas-property",
+        "z": "4591c29082311edd",
+        "name": "SubmodelPropertyWrite",
+        "url": "http://localhost:8081",
+        "submodelIdentifier": "aHR0cHM6Ly9zbWFydC5mZXN0by5jb20vc20vMDA2LzQ2NmQ1NzVlLTgxM2MtNGUxMS05ZjQ4LTgyYTJlMzRkNzc3MC8",
+        "idShortPath": "TechnicalProperties.OperatingAndEnvironmentalConditions.MaxAmbientTemperature",
+        "x": 550,
+        "y": 140,
+        "wires": [
+            [
+                "66d423d8b686ad04"
+            ]
+        ]
+    },
+    {
+        "id": "154e4be73e7079a1",
+        "type": "inject",
+        "z": "4591c29082311edd",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 180,
+        "wires": [
+            [
+                "1470f8939be81e92"
+            ]
+        ]
+    },
+    {
+        "id": "8f261664ec543d8f",
+        "type": "inject",
+        "z": "4591c29082311edd",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 240,
+        "wires": [
+            [
+                "46ab19ea8de734a4"
+            ]
+        ]
+    },
+    {
+        "id": "dd3770add93cbfae",
+        "type": "debug",
+        "z": "4591c29082311edd",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "46ab19ea8de734a4",
+        "type": "get-aas-list",
+        "z": "4591c29082311edd",
+        "name": "",
+        "url": "http://localhost:8081",
+        "x": 510,
+        "y": 240,
+        "wires": [
+            [
+                "dd3770add93cbfae"
+            ]
+        ]
+    }
+]
