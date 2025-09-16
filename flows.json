@@ -227,5 +227,32 @@
                 "dd3770add93cbfae"
             ]
         ]
+    },
+    {
+        "id": "abd8fb083be3001f",
+        "type": "inject",
+        "z": "4591c29082311edd",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 380,
+        "wires": [
+            []
+        ]
     }
 ]
